@@ -3,28 +3,257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Darkcity Atelier</title>
+<title>Darkcity Atelier — Independent game studio</title>
+<meta name="description" content="Darkcity Atelier designs, builds and ships original games for phones and the web: card games, party nights, arena brawls, puzzles and branching stories.">
+<link rel="canonical" href="https://darkcityatelier.github.io/">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
+<meta name="theme-color" content="#0E1124">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Darkcity Atelier — Independent game studio">
+<meta property="og:description" content="Original games for phones and the web, made after dark.">
+<meta property="og:url" content="https://darkcityatelier.github.io/">
+<meta property="og:image" content="https://darkcityatelier.github.io/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#F7EED9;color:#062F4F;display:flex;min-height:100vh;align-items:center;justify-content:center}
-main{max-width:560px;padding:32px 24px}
-h1{margin:0 0 8px;font-size:34px}
-p{line-height:1.55}
-a{color:#18828A;font-weight:600}
-.game{background:#FFFAF0;border:1px solid #D8C7A6;border-radius:14px;padding:18px 20px;margin:24px 0}
-.game h2{margin:0 0 6px;font-size:20px}
-small{color:#5a6b78}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0E1124;font-family:Inter,system-ui,sans-serif;color:#F2F3F8;line-height:1.6}
+a{color:#FF5A70}a:hover{color:#FF8A9A}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.display{font-family:Unbounded,sans-serif}
+.eyebrow{margin:0 0 16px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#FF5A70}
+h2.title{margin:0;font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(30px,3.4vw,44px);line-height:1.15;color:#fff}
+.lead{font-size:18px;color:#B4B8D0}
+.nav a{color:#C9CCE0;text-decoration:none}.nav a:hover{color:#fff}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(14,17,36,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #1F2440}
+.navbar{max-width:1200px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:#fff !important}
+.brand img{width:44px;height:44px;border-radius:10px;display:block}
+.brand span{font-family:Unbounded,sans-serif;font-weight:700;font-size:17px;letter-spacing:.01em}
+.navlinks{display:flex;align-items:center;gap:32px;font-size:15px;font-weight:500}
+.hero-sky{border-bottom:1px solid #1F2440;background-image:radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.5px),radial-gradient(circle,rgba(255,255,255,.3) 1px,transparent 1.5px);background-size:140px 140px,90px 90px;background-position:0 0,45px 60px}
+.hero{max-width:1200px;margin:0 auto;padding:96px 32px 112px;display:flex;flex-wrap:wrap;align-items:center;gap:64px}
+.hero-copy{flex:999 1 520px;min-width:0}
+.hero h1{margin:0;font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(40px,5.2vw,72px);line-height:1.08;letter-spacing:-.01em;color:#fff}
+.hero .intro{margin:28px 0 0;max-width:560px;font-size:19px;color:#B4B8D0}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.btn,.ghost{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none}
+.btn{background:#D80A35;color:#fff !important;transition:background .2s}.btn:hover{background:#B8082D}
+.ghost{border:1px solid #343A62;color:#DADCEA !important;transition:border-color .2s}.ghost:hover{border-color:#FF5A70;color:#fff !important}
+.hero-art{flex:1 1 300px;display:flex;justify-content:center}
+.hero-art img{width:100%;max-width:400px;aspect-ratio:1/1;border-radius:44px;display:block;box-shadow:0 30px 80px rgba(216,10,53,.28),0 0 0 1px rgba(255,255,255,.06)}
+.sec{padding:112px 0}
+.studio-head{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end;justify-content:space-between}
+.studio-head>div{flex:1 1 480px;min-width:0}
+.studio-head>p{flex:1 1 440px;margin:0}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:64px}
+.pillar{background:#161A33;border:1px solid #242947;border-radius:20px;padding:32px}
+.pillar h3{margin:20px 0 10px;font-family:Unbounded,sans-serif;font-weight:500;font-size:20px;color:#fff}
+.pillar p,.step p{margin:0;font-size:16px;color:#A9AECA}
+#games{background:#0B0D1D;border-top:1px solid #1F2440;border-bottom:1px solid #1F2440}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:56px}
+.card{display:flex;flex-direction:column;background:#161A33;border:1px solid #242947;border-radius:20px;padding:28px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#3A4070;transform:translateY(-2px)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.genre{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#FF5A70}
+.num{font-family:Unbounded,sans-serif;font-size:13px;color:#6E7499}
+.card h3{margin:16px 0 10px;font-family:Unbounded,sans-serif;font-weight:500;font-size:20px;line-height:1.3;color:#fff}
+.card p{margin:0 0 24px;font-size:15px;color:#A9AECA;flex-grow:1}
+.pill{align-self:flex-start;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:#20254A;color:#D3D6EA !important;text-decoration:none}
+a.pill:hover{background:#2C3266}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:32px;margin-top:64px}
+.step{border-top:2px solid #343A62;padding-top:24px}.step.first{border-top-color:#D80A35}
+.step span{font-family:Unbounded,sans-serif;font-size:14px;color:#FF5A70}
+.step h3{margin:12px 0 8px;font-family:Unbounded,sans-serif;font-weight:500;font-size:19px;color:#fff}
+#play{padding:0 0 112px}
+.play-box{background:#161A33;border:1px solid #242947;border-radius:28px;padding:clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.play-box>div:first-child{flex:1 1 420px;min-width:0}
+.play-box h2{margin:0;font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1.15;color:#fff}
+.stores{flex:1 1 360px;display:flex;flex-direction:column;gap:14px}
+.store{display:flex;align-items:center;gap:16px;background:#0E1124;border:1px solid #242947;border-radius:16px;padding:18px 22px}
+.store b{display:block;font-weight:600;font-size:17px;color:#fff}.store small{font-size:14px;color:#A9AECA}
+footer{border-top:1px solid #1F2440}
+.foot{max-width:1200px;margin:0 auto;padding:40px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.foot .brand img{width:36px;height:36px;border-radius:8px}.foot .brand span{font-size:15px}
+.footlinks{display:flex;flex-wrap:wrap;gap:28px;font-size:14px}
+.legal{margin:0;font-size:14px;color:#8D92B3}
+.contact{max-width:1200px;margin:0 auto;padding:0 32px 40px;font-size:14px;color:#8D92B3}
+.contact a{color:#C9CCE0}
+@media (max-width:760px){.navlinks{display:none !important}.sec{padding-top:72px;padding-bottom:72px}.wrap,.hero,.navbar,.foot,.contact{padding-left:20px;padding-right:20px}}
 </style>
 </head>
 <body>
-<main>
-<h1>Darkcity Atelier</h1>
-<p>We make small, thoughtful games for phones and the web.</p>
-<div class="game">
-<h2>Mostly Rational: Bias by Design</h2>
-<p>A card game about the hidden shortcuts behind everyday decisions. Guess what people chose, then find out which bias was at work.</p>
-<p><a href="https://play.google.com/store/apps/details?id=com.darkcity.mostlyrational">Get it on Google Play</a> &middot; <a href="https://oxidized-farmhouse-869.notion.site/Mostly-Rational-Bias-by-Design-Privacy-Policy-4266dac6370c807d829dc1828dced01b">Privacy policy</a></p>
+
+<header class="nav">
+<div class="navbar">
+<a class="brand" href="#top"><img src="logo.svg" alt="Darkcity Atelier logo" width="44" height="44"><span>Darkcity Atelier</span></a>
+<nav class="navlinks" aria-label="Main">
+<a href="#studio">Studio</a>
+<a href="#games">Games</a>
+<a href="#process">How we work</a>
+<a href="#play">Where to play</a>
+</nav>
 </div>
-<p><small>Contact: <a href="mailto:darkcity.atelier@gmail.com">darkcity.atelier@gmail.com</a></small></p>
+</header>
+
+<main>
+<section id="top" class="hero-sky">
+<div class="hero">
+<div class="hero-copy">
+<p class="eyebrow" style="margin-bottom:20px">Independent game studio</p>
+<h1>Games made<br>after dark.</h1>
+<p class="intro">Darkcity Atelier designs, builds and ships original games for phones and the web — brain-teasing card games, party nights, arena brawls, hard-as-nails puzzles and branching stories, made for players everywhere.</p>
+<div class="ctas">
+<a class="btn" href="#games">See our games</a>
+<a class="ghost" href="#studio">About the studio</a>
+</div>
+</div>
+<div class="hero-art">
+<img src="logo.svg" alt="Darkcity Atelier logo: a red A with a crescent moon, bats and a full moon" width="400" height="400">
+</div>
+</div>
+</section>
+
+<section id="studio" class="sec">
+<div class="wrap">
+<div class="studio-head">
+<div>
+<p class="eyebrow">The studio</p>
+<h2 class="title">An atelier, not a factory.</h2>
+</div>
+<p class="lead">We are a small team that treats every game as a crafted piece. Each one starts as an idea we can't stop talking about, gets prototyped until it's genuinely fun, and is polished until it looks, sounds and feels right in the hand.</p>
+</div>
+<div class="pillars">
+<div class="pillar">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF5A70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.8z"/></svg>
+<h3>Original ideas</h3>
+<p>Every title is our own — designed, art-directed, scored and coded in-house, with a clear hook that makes it worth a player's time.</p>
+</div>
+<div class="pillar">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF5A70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+<h3>Phone-first, web too</h3>
+<p>Our games are built for Android first, and many are also playable right in the browser on popular web game portals.</p>
+</div>
+<div class="pillar">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF5A70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.4.2 4 1.8 4.5 4.5"/></svg>
+<h3>Shaped by players</h3>
+<p>Builds go out to a community of play-testers before launch, and we keep updating our games long after release.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="games" class="sec">
+<div class="wrap">
+<p class="eyebrow">Our games</p>
+<h2 class="title" style="max-width:720px">What we're working on.</h2>
+<p class="lead" style="margin:20px 0 0;max-width:640px">Different genres, one standard: easy to pick up, hard to put down.</p>
+<div class="cards">
+<article class="card">
+<div class="card-top"><span class="genre">Card quiz</span><span class="num">01</span></div>
+<h3>Mostly Rational: Bias by Design</h3>
+<p>Spot the thinking trap hiding in everyday choices. Play themed decks, earn Rational Points and climb the leaderboard.</p>
+<a class="pill" href="https://play.google.com/store/apps/details?id=com.darkcity.mostlyrational" rel="noopener">Google Play</a>
+</article>
+<article class="card">
+<div class="card-top"><span class="genre">Arena action</span><span class="num">02</span></div>
+<h3>Bounce Brawl</h3>
+<p>Roll, dash and grab weapons as a Rollbot — last one bouncing wins. Arcade worlds with bosses, plus online matches.</p>
+<span class="pill">Google Play</span>
+</article>
+<article class="card">
+<div class="card-top"><span class="genre">Party game</span><span class="num">03</span></div>
+<h3>Party Mania</h3>
+<p>Conversation-sparking question decks for game night, played together with friends online, turn by turn.</p>
+<a class="pill" href="https://play.google.com/store/apps/details?id=com.darkcity.partymania" rel="noopener">Google Play</a>
+</article>
+<article class="card">
+<div class="card-top"><span class="genre">Two-player</span><span class="num">04</span></div>
+<h3>Heart Reversed</h3>
+<p>A head-to-head game for two: one player hosts a room, the other joins with a code, and the rounds begin.</p>
+<span class="pill">Google Play</span>
+</article>
+<article class="card">
+<div class="card-top"><span class="genre">Hardcore puzzle</span><span class="num">05</span></div>
+<h3>World’s Impossible Game</h3>
+<p>Slip past patrols and hazards to reach the exit before time runs out. No checkpoints — every death restarts the level.</p>
+<span class="pill">Android · Web</span>
+</article>
+<article class="card">
+<div class="card-top"><span class="genre">Interactive stories</span><span class="num">06</span></div>
+<h3>Vystoria</h3>
+<p>Branching visual novels with illustrated scenes, original music and sound, where your choices decide the ending.</p>
+<span class="pill">Android · Beta</span>
+</article>
+<article class="card">
+<div class="card-top"><span class="genre">Arena party</span><span class="num">07</span></div>
+<h3>Blastbound</h3>
+<p>Pass the bomb or get blasted. Quick, chaotic arena rounds where timing is everything.</p>
+<span class="pill">Android · Web</span>
+</article>
+<article class="card">
+<div class="card-top"><span class="genre">Destruction sandbox</span><span class="num">08</span></div>
+<h3>Disaster Mania</h3>
+<p>Unleash tornadoes and earthquakes on a stylised 3D town and wreck it for the high score.</p>
+<span class="pill">In development</span>
+</article>
+</div>
+</div>
+</section>
+
+<section id="process" class="sec">
+<div class="wrap">
+<p class="eyebrow">How we work</p>
+<h2 class="title" style="max-width:760px">From late-night idea to the player's pocket.</h2>
+<div class="steps">
+<div class="step first"><span>01</span><h3>Find the fun</h3><p>We research what players love, then prototype fast and keep only what's fun to play.</p></div>
+<div class="step"><span>02</span><h3>Craft every detail</h3><p>Art, effects, music and sound get the same care as the gameplay itself.</p></div>
+<div class="step"><span>03</span><h3>Play-test for real</h3><p>Real players test every build on real phones, and their sessions shape what we fix next.</p></div>
+<div class="step"><span>04</span><h3>Ship, then keep going</h3><p>Launch is the start: new content, levels and improvements keep arriving after release.</p></div>
+</div>
+</div>
+</section>
+
+<section id="play">
+<div class="wrap">
+<div class="play-box">
+<div>
+<p class="eyebrow">Where to play</p>
+<h2>On your phone or in your browser.</h2>
+<p class="lead" style="margin:20px 0 0">Find Darkcity Atelier games on Google Play, and play selected titles instantly on web game portals — no download needed.</p>
+</div>
+<div class="stores">
+<div class="store">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF5A70" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5l13 8.5-13 8.5z"/></svg>
+<div><b>Google Play</b><small>Android phones and tablets</small></div>
+</div>
+<div class="store">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF5A70" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg>
+<div><b>Playgama &amp; CrazyGames</b><small>Free to play in any web browser</small></div>
+</div>
+</div>
+</div>
+</div>
+</section>
 </main>
+
+<footer>
+<div class="foot">
+<a class="brand" href="#top"><img src="logo.svg" alt="" width="36" height="36"><span>Darkcity Atelier</span></a>
+<nav class="nav footlinks" aria-label="Footer">
+<a href="#studio">Studio</a>
+<a href="#games">Games</a>
+<a href="#process">How we work</a>
+<a href="#play">Where to play</a>
+</nav>
+<p class="legal">© 2026 Darkcity Atelier. All rights reserved.</p>
+</div>
+<p class="contact">Contact: <a href="mailto:darkcity.atelier@gmail.com">darkcity.atelier@gmail.com</a> · <a href="https://oxidized-farmhouse-869.notion.site/Mostly-Rational-Bias-by-Design-Privacy-Policy-4266dac6370c807d829dc1828dced01b">Mostly Rational privacy policy</a></p>
+</footer>
+
 </body>
 </html>
